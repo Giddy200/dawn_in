@@ -1,24 +1,30 @@
 from rest_framework import serializers
-from .models import Task
-from django.contrib.auth import get_user_model
-
-User = get_user_model()
+from .models import User, Task
 
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'username', 'email']
+        fields = ['id', 'username', 'email', 'phone_number', 'is_verified', 'password']
+        extra_kwargs = {
+            'password': {'write_only': True},
+            'is_verified': {'read_only': True} # Prevent users from verifying themselves manually
+        }
 
-class TaskSerializer(serializers.ModelSerializer):
-    # We can nest the user data or just show the ID
-    owner_name = serializers.ReadOnlyField(source='owner.username')
-    is_overdue = serializers.ReadOnlyField() # This calls the @property we made in the model
+    def create(self, validated_data):
+        # Correctly hashes the password when creating a user
+        return User.objects.create_user(**validated_data)
+    
 
-    class Meta:
-        model = Task
-        fields = [
-            'id', 'title', 'description', 'status', 
-            'priority', 'due_date', 'owner', 'owner_name', 
-            'is_overdue', 'created_at'
-        ]
-        read_only_fields = ['owner', 'created_at']
+    class TaskSerializer(serializers.ModelSerializer):
+    # This will display the choices labels (e.g., "To Do") instead of "TODO" in GET requests
+        status_display = serializers.CharField(source='get_status_display', read_only=True)
+        priority_display = serializers.CharField(source='get_priority_display', read_only=True)
+
+        class Meta:
+            model = Task
+            fields = [
+                'id', 'title', 'description', 'status', 'status_display', 
+                'priority', 'priority_display', 'due_date', 'owner', 
+                'created_at', 'updated_at'
+            ]
+            read_only_fields = ['created_at', 'updated_at']
