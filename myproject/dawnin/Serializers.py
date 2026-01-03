@@ -14,8 +14,7 @@ class UserSerializer(serializers.ModelSerializer):
         # Correctly hashes the password when creating a user
         return User.objects.create_user(**validated_data)
     
-
-    class TaskSerializer(serializers.ModelSerializer):
+class TaskSerializer(serializers.ModelSerializer):
     # This will display the choices labels (e.g., "To Do") instead of "TODO" in GET requests
         status_display = serializers.CharField(source='get_status_display', read_only=True)
         priority_display = serializers.CharField(source='get_priority_display', read_only=True)
@@ -27,4 +26,4 @@ class UserSerializer(serializers.ModelSerializer):
                 'priority', 'priority_display', 'due_date', 'owner', 
                 'created_at', 'updated_at'
             ]
-            read_only_fields = ['created_at', 'updated_at']
+            read_only_fields = ['created_at', 'updated_at']   

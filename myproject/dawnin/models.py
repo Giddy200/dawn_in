@@ -44,7 +44,7 @@ class Task(models.Model):
     # Relationships
     # settings.AUTH_USER_MODEL points to the Custom User we created
     owner = models.ForeignKey(
-        User
+        User,
         on_delete=models.CASCADE, 
         related_name='tasks'
     )

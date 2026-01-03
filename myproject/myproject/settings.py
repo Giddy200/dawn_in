@@ -39,7 +39,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'dawnin',
+    'django_filters', 
 ]
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -133,6 +135,8 @@ REST_FRAMEWORK = {
     ],
 }
 
+
+AUTH_USER_MODEL = 'dawnin.User'
 
 REST_FRAMEWORK = {
     # ... previous settings ...
