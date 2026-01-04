@@ -1,7 +1,7 @@
 DawnIn is a production-ready RESTful API built with Django and Django REST Framework (DRF). This system provides a secure environment for users to manage their personal task lists with granular control over status and priority.
 
  Project Overview
- 
+
 This API fulfills the following requirements:Full CRUD: Create, Read, Update, and Delete functionality for both Users and Tasks.Status Management: Dedicated logic to mark tasks as complete or incomplete.Secure Ownership: Implementation of Django ORM filters to ensure users only access their own data.Custom Authentication: A custom User model using email as the primary identifier.
 
  Technical StackFramework: Django 5.xAPI Toolkit: Django REST Framework (DRF)Database: SQLite (Dev) / PostgreSQL (Production)Deployment: Heroku / PythonAnywhere Features & Requirements1. User & Task CRUDThe API implements Generic Class-Based Views for efficient data handling:Users: Registration and profile management with unique email constraints.Tasks: Title, description, priority (Low/Medium/High), and status tracking.
